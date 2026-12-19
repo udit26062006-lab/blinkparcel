@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Capture a blinking indicator on a device. Measure its pulse timing, share a replay without video and reproduce the signal on an Arduino.">
+<title>BlinkParcel · LED pattern recorder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='11' fill='%23ff804e'/%3E%3Cpath d='M6 21h7l4-12 6 22 4-13 2 3h5' fill='none' stroke='%23101010' stroke-width='3.1' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>@@style.css@@</style>
+</head>
+<body>
+<header><div class="wrap head">
+ <div class="brand"><span><i data-icon="pulse"></i></span>BlinkParcel</div>
+ <nav><button id="help"><i data-icon="help"></i>How it works</button><a class="repo" href="https://github.com/udit26062006-lab/blinkparcel" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><i data-icon="git"></i><span>GitHub</span></a></nav>
+</div></header>
+<main class="wrap">
+ <div class="title">
+  <div><h1>LED pattern recorder</h1><p>Capture a blinking light and share the timing without sending a video.</p></div>
+  <div class="actions"><button class="secondary" id="export"><i data-icon="download"></i>Export</button><button class="primary" id="share"><i data-icon="share"></i>Share replay</button></div>
+ </div>
+ <div id="alert" hidden role="alert"></div>
+ <div class="desk">
+  <section class="panel monitor" aria-label="Signal input and replay">
+   <div class="modes" role="group" aria-label="Input source">
+    <button data-mode="demo" aria-pressed="true"><i data-icon="chip"></i>Demo</button>
+    <button data-mode="camera" aria-pressed="false"><i data-icon="camera"></i>Camera</button>
+    <button data-mode="video" aria-pressed="false"><i data-icon="film"></i>Video</button>
+    <button data-mode="tap" aria-pressed="false"><i data-icon="finger"></i>Tap</button>
+   </div>
+   <div class="stage" id="stage">
+    <div id="virtual">
+     <img id="board" src="@@board.svg@@" alt="Illustrated circuit board. The status indicator replays the light pattern." draggable="false">
+     <div id="glow"></div>
+     <div id="finder" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+     <label class="float pick" id="samples"><select id="preset" aria-label="Choose demo pattern">
+        <option value="controller">Controller board</option><option value="pair">Double blink</option><option value="heartbeat">Steady beat</option><option value="irregular">Irregular signal</option>
+     </select><i data-icon="down"></i></label>
+     <span class="float sourceLabel" id="source" hidden>Shared replay</span>
+     <span class="float lamp" id="lamp">ON</span>
+    </div>
+    <div id="sensor" hidden>
+     <video id="feed" playsinline muted preload="auto" aria-label="Video input. Tap the light to aim the sensor."></video>
+     <div id="target" hidden></div><div class="float meter" id="captureTime" hidden>00:00.00</div>
+     <div class="get" id="get">
+      <div class="modeIcon"><i id="inputIcon" data-icon="film"></i></div>
+      <h3 id="inputTitle">Choose a video</h3><p id="inputDesc">The video stays on your device.</p>
+      <button class="primary" id="choose">Choose video</button>
+      <button id="useClip" class="textBtn">Try a test clip</button>
+     </div>
+     <input id="file" type="file" accept="video/*" hidden>
+    </div>
+    <div id="padBox" hidden><button id="pad"><i data-icon="finger"></i><span>Hold while lit</span></button><p>Hold the pad or spacebar while the LED is on.</p></div>
+   </div>
+   <div id="transport" class="bar">
+    <button id="play" class="round" aria-label="Play replay" title="Play replay"><i data-icon="play"></i></button>
+    <button id="reset" class="small" aria-label="Rewind" title="Rewind"><i data-icon="reset"></i></button>
+    <div class="clock"><span id="elapsed">0.00</span><span> / </span><span id="duration">9.60 s</span></div>
+    <input id="seek" type="range" min="0" max="9600" value="0" step="1" aria-label="Seek in replay">
+    <label class="speed"><select id="speed" aria-label="Replay speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select><i data-icon="down"></i></label>
+    <button id="loop" class="small" aria-label="Loop replay" title="Loop replay" aria-pressed="false"><i data-icon="loop"></i></button>
+   </div>
+   <div class="bar inputbar" id="inputbar" hidden><span id="statusLine" aria-live="polite"></span>
+    <div class="videoScrub" id="scrubBox" hidden><input type="range" id="videoScrub" min="0" max="30" value="0" step="0.04" aria-label="Preview frame for aiming"><span id="offset">0.00 s</span></div>
+    <button class="small" id="clearInput" aria-label="Clear input" title="Clear input"><i data-icon="reset"></i></button>
+   </div>
+  </section>
+  <section class="panel readout">
+   <div id="analysis">
+    <div class="panelHead"><h2>Pattern summary</h2><span id="repeat" class="tag"><i data-icon="repeat"></i><span>Repeating</span></span></div>
+    <div class="headline"><h3 id="pattern">2 short, 1 long</h3><p id="detail">Repeats every 3.20 seconds</p></div>
+    <dl class="stats">
+     <div><dt><i data-icon="pulse"></i>Total flashes</dt><dd id="count"></dd></div>
+     <div><dt><i data-icon="width"></i>Pulse width</dt><dd id="width"></dd></div>
+     <div><dt><i data-icon="pie"></i>Duty cycle</dt><dd id="duty"></dd></div>
+     <div><dt><i data-icon="clock"></i>Duration</dt><dd id="length"></dd></div>
+    </dl>
+    <div id="quality" hidden></div>
+    <div class="bottomButtons"><button id="copy" class="secondary"><i data-icon="copy"></i><span>Copy summary</span></button><button id="again" class="secondary" hidden>New take</button></div>
+   </div>
+   <div id="setup" hidden>
+    <div class="panelHead"><h2 id="setupTitle">Capture setup</h2><span class="tag neutral" id="phase">Ready</span></div>
+    <div class="instructions" id="instructions"></div>
+    <div id="sensorSize"><label for="radius">Target size <span id="rValue">4%</span></label><input type="range" min="1" max="12" value="4" step="0.5" id="radius">
+    <p>Tap the light in the frame. Fit the inner circle around it.</p></div>
+    <div id="tapStats" hidden><p>Flashes recorded <b id="taps">0</b></p><button class="textBtn" id="undo">Undo last flash</button></div>
+    <button id="record" class="primary"><i data-icon="record"></i><span>Start recording</span></button>
+    <button id="back" class="back">Back to replay</button>
+   </div>
+  </section>
+ </div>
+ <section class="panel timeline" id="timeline">
+  <div class="panelHead"><h2>Signal timeline</h2><div class="view" role="group" aria-label="Timing display">
+    <button id="waveTab" aria-pressed="true"><i data-icon="square"></i>Waveform</button><button id="tableTab" aria-pressed="false"><i data-icon="list"></i>Intervals</button>
+  </div></div>
+  <div id="chart">
+   <div class="plotLabels"><span>ON</span><span>OFF</span></div>
+   <div id="plot"><svg id="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+     <div id="needle"><b></b></div><div id="hint" hidden></div>
+     <div id="ticks"></div><input type="range" id="cursor" aria-label="Inspect waveform by time" min="0" max="9600" step="1" value="0">
+   </div>
+  </div>
+  <div id="table" tabindex="0" hidden><table><thead><tr><th>State</th><th>Start</th><th>End</th><th>Duration</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="emptyWave" hidden>Record a pattern to inspect the timing.</div>
+ </section>
+ <footer><span><i data-icon="lock"></i>Processed on this device</span><span>Measures timing only. Check your device manual for fault codes.</span></footer>
+</main>
+<dialog id="guide">
+ <div class="panelHead"><h2>How it works</h2><button class="small close" aria-label="Close guide"><i data-icon="x"></i></button></div>
+ <p>Capture a single blinking status light, then send its timing to someone who can help.</p>
+ <h3>Choose an input</h3>
+ <p><strong>Camera or Video</strong> &nbsp; Keep the light still and large in the frame. Tap the centre of the LED to select it. Record two or three full cycles, up to 30 seconds. For a video, the slider helps you aim. Analysis starts at the beginning.</p>
+ <p><strong>Tap</strong> &nbsp; Hold the pad for each flash and release during each gap. Manual timing is approximate. The last release ends the pattern.</p>
+ <h3>Review the result</h3>
+ <p>Drag along the waveform or select a row in Intervals. Pulse width is the time the LED stays on. Duty cycle is the percentage of the recording lit up. Short and long are relative to this take.</p>
+ <p>Camera measurements can miss very brief flashes. Reflections, motion and automatic exposure can affect results. BlinkParcel measures a single brightness signal, not LED colours or a particular fault code.</p>
+ <h3>Share and reproduce</h3>
+ <p>A replay link includes just the on/off times. Anyone with the link can view them. Export a text summary, interval CSV or an Arduino sketch. The board shown during replay is a simulation.</p>
+ <button class="primary close full">Got it</button>
+</dialog>
+<dialog id="sharing">
+ <div class="panelHead"><h2>Share replay</h2><button class="small close" aria-label="Close sharing"><i data-icon="x"></i></button></div>
+ <p>Anyone with this link can replay the pattern. It contains only the starting state and durations, with no video, audio or filenames.</p>
+ <label for="url">Replay link</label><input readonly type="text" id="url">
+ <div class="shareRow"><button id="copyLink" class="primary"><i data-icon="copy"></i>Copy link</button><button class="secondary" id="native" hidden><i data-icon="share"></i>Share</button></div>
+ <p id="shareNotice" role="status" hidden></p>
+</dialog>
+<dialog id="exporting">
+ <div class="panelHead"><h2>Export pattern</h2><button class="small close" aria-label="Close export"><i data-icon="x"></i></button></div>
+ <p>Save the timing data from this replay.</p>
+ <button class="download" data-kind="txt"><i data-icon="file"></i><span>Service note<small>Summary and on/off sequence</small></span><b>TXT</b></button>
+ <button class="download" data-kind="csv"><i data-icon="list"></i><span>Interval table<small>Start, end and duration in milliseconds</small></span><b>CSV</b></button>
+ <button class="download" data-kind="ino"><i data-icon="chip"></i><span>Arduino sketch<small>Reproduce the pattern on a built-in LED</small></span><b>INO</b></button>
+ <p class="note">For Arduino boards with LED_BUILTIN. The sketch plays once at the original speed. Send r at 9600 baud to replay.</p>
+</dialog>
+<dialog id="textCopy">
+ <div class="panelHead"><h2>Copy summary</h2><button class="small close" aria-label="Close summary"><i data-icon="x"></i></button></div>
+ <p>Copy the selected text to share with a technician.</p><textarea id="copyArea" readonly rows="9"></textarea>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>@@icons.js@@</script>
+<script>@@signal.js@@</script>
+<script>const clipURL='@@demo.mp4@@';</script>
+<script>@@capture.js@@</script>
+<script>@@app.js@@</script>
+</body>
+</html>

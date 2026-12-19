@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="fibreglass" x1=".2" x2=".8" y1="0" y2="1">
+    <stop stop-color="#0b2a29"/><stop offset=".55" stop-color="#155349"/><stop offset="1" stop-color="#082c2b"/>
+  </linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2=".8" y2="1">
+    <stop stop-color="#5c666c"/><stop offset=".15" stop-color="#deddd2"/><stop offset=".27" stop-color="#727d82"/><stop offset=".42" stop-color="#f9f8ec"/><stop offset=".72" stop-color="#909492"/><stop offset="1" stop-color="#394543"/>
+  </linearGradient>
+  <linearGradient id="black" x2=".2" y2="1">
+    <stop stop-color="#454b4c"/><stop offset=".07" stop-color="#303537"/><stop offset=".86" stop-color="#14191c"/><stop offset="1" stop-color="#070c0e"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2=".9" y2="1">
+    <stop stop-color="#fff0a0"/><stop offset=".12" stop-color="#ffcd7b"/><stop offset=".23" stop-color="#936327"/><stop offset=".6" stop-color="#ffd980"/><stop offset="1" stop-color="#a36c21"/>
+  </linearGradient>
+  <radialGradient id="cap"><stop stop-color="#78848a"/><stop offset=".48" stop-color="#d6d8d4"/><stop offset="1" stop-color="#566061"/></radialGradient>
+  <radialGradient id="shade" r=".77"><stop offset=".28" stop-color="#010914" stop-opacity="0"/><stop offset=".77" stop-color="#03070c" stop-opacity=".53"/><stop offset="1" stop-color="#000309" stop-opacity=".91"/></radialGradient>
+  <pattern id="solder" width="24" height="24" patternUnits="userSpaceOnUse"><rect x="2" y="1" width="15" height="20" fill="url(#steel)" rx="3"/></pattern>
+  <filter id="shadow" x="-70%" y="-70%" width="240%" height="260%"><feDropShadow dy="7" dx="4" stdDeviation="6" flood-color="#01040b" flood-opacity=".85"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="slight"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+  <g id="via"><circle r="8" fill="#2b5b51" stroke="#23675a" stroke-width="2"/><circle r="5" fill="#b89e66"/><circle cy="-1" r="3.6" fill="#071918"/></g>
+  <g id="socket"><circle r="23" fill="#102124"/><circle r="20" fill="url(#gold)"/><circle r="12" fill="#1c1811" stroke="#eec985" stroke-width="2"/><circle r="8" fill="#020813"/></g>
+  <pattern id="sockets" width="63" height="65" patternUnits="userSpaceOnUse"><use href="#socket" x="32" y="32"/></pattern>
+  <g id="res">
+    <rect width="98" height="42" rx="4" fill="url(#steel)" x="-49" y="-21"/>
+    <rect width="62" height="38" x="-31" y="-20" rx="3" fill="#191d20"/>
+    <rect width="62" height="34" x="-32" y="-22" rx="3" fill="#303235"/>
+    <path d="M-30-20H30" stroke="#6e726c" stroke-width="2"/>
+  </g>
+  <g id="c">
+    <use href="#res"/>
+    <rect x="-32" y="-23" width="64" height="41" rx="4" fill="#73532e"/>
+    <rect x="-31" y="-24" width="62" height="38" rx="5" fill="#a28054"/>
+    <path d="M-27-21H28" stroke="#debf85" stroke-width="3"/>
+  </g>
+  <g id="fan" fill="none" stroke="#2c8770" stroke-width="5">
+    <path d="M0 0h140l80-80h119m-85 124H188l-80 80H0M0 22h142l77-77h112M0 44h141l76-76h124M0 66h133l74-74h130M0 88h123l74-74h126"/>
+    <use href="#via" x="339" y="-80"/><use href="#via" x="331" y="-55"/><use href="#via" x="341" y="-32"/><use href="#via" x="337" y="-8"/><use href="#via" x="323" y="14"/>
+  </g>
+  <g id="led">
+    <rect x="-72" y="-51" width="144" height="102" fill="none" stroke="#d0e3d3" stroke-width="3" rx="5"/>
+    <rect x="-60" y="-40" width="120" height="80" rx="8" fill="url(#steel)" stroke="#818986" stroke-width="2"/>
+    <rect x="-43" y="-42" width="86" height="84" rx="6" fill="#888d80"/>
+    <rect x="-45" y="-46" width="86" height="84" rx="7" fill="#cbc7aa" stroke="#fffce3" stroke-width="2"/>
+    <rect x="-35" y="-37" width="65" height="63" rx="13" fill="#696252"/>
+    <rect x="-32" y="-33" width="60" height="55" rx="11" fill="#362b1e"/>
+    <path d="M-27-17q3-10 12-10H7" stroke="#fff2c7" opacity=".65" stroke-width="4" fill="none"/>
+    <rect x="-16" y="-19" width="28" height="26" rx="4" fill="#764629"/>
+  </g>
+  <g id="ic">
+    <rect x="-48" y="0" width="455" height="314" fill="url(#solder)"/>
+    <rect x="0" y="-48" width="360" height="406" fill="url(#solder)"/>
+    <rect x="-7" y="-7" width="373" height="329" rx="17" fill="#111618"/>
+    <rect x="-6" y="-13" width="368" height="324" rx="12" fill="url(#black)" stroke="#45494b" stroke-width="3"/>
+    <path d="M0 290V8Q0-6 14-6H348" stroke="#727575" stroke-width="2" fill="none"/>
+    <circle cx="326" cy="26" r="10" fill="#1c2123" stroke="#565a5c" stroke-width="2"/>
+    <g fill="#9fa3a3" font-family="monospace"><text x="74" y="142" font-size="37" letter-spacing="3">BP32-F4</text><text x="74" y="183" font-size="23" letter-spacing="3">MCU 24.0</text></g>
+  </g>
+  <g id="capacitor">
+    <circle r="103" cy="15" fill="#091318"/>
+    <circle r="97" fill="url(#black)" stroke="#22292d" stroke-width="8"/>
+    <circle r="84" fill="url(#cap)" stroke="url(#steel)" stroke-width="6"/>
+    <path d="M-58-54L58 54M58-54L-58 54" fill="none" stroke="#40464c" stroke-width="7"/>
+    <path d="M-58-51L58 57M58-51L-58 57" fill="none" stroke="#edf1e7" stroke-width="2"/>
+  </g>
+</defs>
+<rect width="1200" height="570" fill="url(#fibreglass)"/>
+<g transform="rotate(-12 600 285)">
+  <g fill="none" stroke="#29806b" opacity=".65">
+    <path stroke-width="17" d="M-100 270H409l53 53v203l76 76H740l55-55V382l69-69h450M596 245V119l74-74h213l44-44v-190M639 288h126l68 68h358M577 185H482l-126-126H85M594 338v119l-57 57v210"/>
+    <path stroke-width="4" d="M619 204v-50l58-58h303l70-70h230M648 208v-50l32-32h302l79-79h237M672 223v-47l29-29h294l76-76h206M485 14h57l45 45-60 60h-95M811 217h150l50 50h350M-130 585H314l40-40h85l44 44v156M-130 606H333l39-39h60l26 26v142"/>
+    <use href="#fan" transform="translate(823 438) scale(1.42)"/>
+    <use href="#fan" transform="translate(205 143) rotate(-90)"/>
+    <use href="#fan" transform="translate(155 439) rotate(90)"/>
+    <use href="#fan" transform="translate(349 443) rotate(90) scale(.7)"/>
+    <use href="#fan" transform="translate(367 192) scale(.54 .98)"/>
+    <use href="#fan" transform="translate(1085 118) scale(-1 1)"/>
+  </g>
+  <g filter="url(#slight)">
+    <g filter="url(#shadow)">
+      <use href="#ic" transform="translate(-22 159)"/>
+      <use href="#res" transform="translate(443 107) scale(.85)"/>
+      <use href="#c" transform="translate(444 55) scale(.85)"/>
+      <use href="#res" transform="translate(431 335) rotate(90) scale(.75)"/>
+      <use href="#c" transform="translate(432 424) rotate(90) scale(.75)"/>
+      <use href="#capacitor" transform="translate(1030 435) scale(.75)"/>
+    </g>
+    <rect x="913" y="-65" width="610" height="132" fill="url(#sockets)"/>
+    <rect x="505" y="593" width="440" height="132" fill="url(#sockets)"/>
+    <g fill="#e5e2c6" opacity=".84" font-size="24" font-family="monospace">
+      <text x="417" y="115" font-size="20">103</text>
+      <text x="401" y="14">C12</text><text x="390" y="500">R08</text>
+      <text x="942" y="101" letter-spacing="4">GND   TX   RX</text>
+      <text x="61" y="550">U4</text>
+    </g>
+  </g>
+  <g filter="url(#soft)">
+    <use href="#capacitor" transform="translate(1202 452)"/>
+    <use href="#ic" transform="translate(1093 205) scale(.85 .54)"/>
+    <rect x="-190" y="-135" width="560" height="144" fill="url(#sockets)"/>
+    <use href="#res" transform="translate(820 -36) rotate(90)"/>
+    <use href="#res" transform="translate(874 -36) rotate(90)"/>
+  </g>
+  <g filter="url(#shadow)">
+    <use href="#led" x="600" y="285"/>
+    <use href="#led" x="836" y="285"/>
+    <use href="#res" x="600" y="480"/><use href="#res" x="836" y="480"/>
+    <use href="#c" transform="translate(730 -5) rotate(90)"/>
+  </g>
+  <g font-family="monospace" fill="#d5e4d8" text-anchor="middle">
+    <text x="600" y="188" font-weight="bold" font-size="34" letter-spacing="4">STATUS</text>
+    <text x="836" y="188" font-weight="bold" font-size="34" letter-spacing="4">LINK</text>
+    <g font-size="25" letter-spacing="3"><text x="600" y="402">D1</text><text x="836" y="402">D2</text></g>
+    <g font-size="20" letter-spacing="2"><text x="600" y="483">221</text><text x="836" y="483">221</text></g>
+  </g>
+  <use href="#via" x="513" y="73"/><use href="#via" x="648" y="72"/><use href="#via" x="492" y="230"/>
+  <use href="#via" x="726" y="144"/><use href="#via" x="730" y="380"/><use href="#via" x="724" y="418"/>
+  <use href="#via" x="502" y="386"/><use href="#via" x="724" y="525"/><use href="#via" x="500" y="526"/>
+  <use href="#via" x="745" y="319"/><use href="#via" x="549" y="421"/><use href="#via" x="955" y="213"/>
+</g>
+<rect width="1200" height="570" opacity=".125" filter="url(#grain)"/>
+<rect width="1200" height="570" fill="url(#shade)"/>
+</svg>
